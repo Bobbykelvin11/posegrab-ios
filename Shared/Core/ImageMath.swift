@@ -24,7 +24,12 @@ public enum ImageMath {
             for y in 1..<(h - 1) {
                 for x in 1..<(w - 1) {
                     let i = y * w + x
-                    let v = Double(p[i - w]) + Double(p[i + w]) + Double(p[i - 1]) + Double(p[i + 1]) - 4 * Double(p[i])
+                    let up = Double(p[i - w])
+                    let down = Double(p[i + w])
+                    let left = Double(p[i - 1])
+                    let right = Double(p[i + 1])
+                    let center = Double(p[i])
+                    let v: Double = up + down + left + right - 4.0 * center
                     sum += v
                     sumSq += v * v
                     n += 1
